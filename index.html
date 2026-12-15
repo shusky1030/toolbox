@@ -334,7 +334,6 @@ const T=[
  {n:'注音符號練習（三）',sub:'國語',pl:'Canva',own:1,g:['一'],v:'',u:'注音',d:'小一注音符號練習。',url:'https://ajsky001.my.canva.site/dag1pfejvlg4'},
  {n:'37 個注音符號學習軟體',sub:'國語',pl:'網站',own:0,g:['一'],v:'',u:'注音',d:'37 個注音符號、簡單雙拼及結合韻。',url:'https://aday0123.github.io/teach/zhuyinBasic.html'},
  {n:'視知覺遊戲：找出注音',sub:'國語',pl:'網站',own:0,g:['一'],v:'',u:'首冊注音',d:'在圖中找出注音符號的視知覺遊戲。',url:'https://sites.google.com/view/se365/%E5%85%A8%E7%89%88%E6%9C%AC%E9%81%A9%E7%94%A8/%E9%A6%96%E5%86%8A%E6%B3%A8%E9%9F%B3/%E8%A6%96%E7%9F%A5%E8%A6%BA%E9%81%8A%E6%88%B2%E5%B0%8B%E6%89%BE%E6%B3%A8%E9%9F%B3'},
- {n:'國字注音生成器',sub:'國語',pl:'Gemini',own:0,g:[],v:'',d:'幫國字加上注音。',url:GM+'a7d2c573d2e1'},
  {n:'國字注音變成練習卷',sub:'國語',pl:'網站',own:0,by:'南一',g:[],v:'',d:'把國字注音轉成練習卷。',url:'https://zhuyincloze.nani.com.tw/'},
  {n:'課文朗讀檢核系統',sub:'國語',pl:'網站',own:0,g:[],v:'',d:'檢核學生的課文朗讀。',url:'https://reurl.cc/EbmvrR'},
  {n:'生字教材工具箱',sub:'國語',pl:'Gemini',own:0,g:[],v:'',d:'製作生字教材。',url:GM+'516a82912d44'},
@@ -372,7 +371,9 @@ const T=[
  {n:'reurl 縮網址',sub:'老師小工具',pl:'網站',own:0,d:'把長網址縮短，方便給學生輸入。',url:'https://reurl.cc/main/tw'},
  {n:'Netlify Drop',sub:'老師小工具',pl:'網站',own:0,d:'把 HTML 檔拖進去，就能產生網址。',url:'https://app.netlify.com/drop'},
  {n:'圖片文字編輯器 第 5 版',sub:'老師小工具',pl:'網站',own:0,by:'翟神',d:'編輯圖片上的文字。',url:'https://kevinchaiimagetoword-v5.netlify.app/'}
-].map((x,i)=>({id:'k'+i,g:[],v:'',...x}));
+].map(x=>({id:'t:'+x.n,g:[],v:'',...x}));
+// 舊版用排列順序當編號（k0、k1…），第 6 個是已移除的「國字注音生成器」；換成用名稱當編號
+const oldId=k=>{const m=/^k(\d+)$/.exec(k);if(!m)return k;const i=+m[1];if(i===6)return null;const x=T[i<6?i:i-1];return x?x.id:null};
 
 // 課次表：r=reurl w=Wordwall v=vimeo p=vimeo 播放器 u=完整網址；前面加 ! 表示可能貼錯
 const BOOKS=[
@@ -425,7 +426,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const st={q:'',g:'',v:'',own:'',sub:'',fav:false,book:'115a'};
 let favs=new Set();
-try{favs=new Set(JSON.parse(localStorage.getItem('toolbox-favs2')||'[]'))}catch(e){}
+try{favs=new Set(JSON.parse(localStorage.getItem('toolbox-favs2')||'[]').map(oldId).filter(Boolean))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('toolbox-favs2',JSON.stringify([...favs]))}catch(e){}};
 const star='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8 6.6 19.7l1.2-5.9L3.4 9.7l6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
@@ -510,6 +511,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let pack=load('toolbox-pack',null)||{title:'在家練習',intro:'每天練習約 10 分鐘，點連結就能開始。',items:[]};
 let packs=load('toolbox-packs',[]);
+{const fix=it=>{if(/^k\d+$/.test(it.id)){const x=T.find(t=>t.n===it.n);it.id=x?x.id:'gone:'+it.id}};pack.items.forEach(fix);packs.forEach(p=>(p.items||[]).forEach(fix))}
 let selMode=false;
 function inPack(id){return pack.items.some(i=>i.id===id)}
 const refresh=()=>{drawTools();if(cur()==='chinese')drawBook()};
