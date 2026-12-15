@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的教學工具箱</title>
+<meta name="description" content="教學工具、國語教材、數學教材的整合入口。">
+<!-- 加入主畫面（App 模式）設定 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd43b">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="教學工具箱">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151f);--ink:light-dark(#1b2340,#eef1fa);--mut:light-dark(#566079,#a7afc6);--sun:light-dark(#ffd43b,#2a2714);--sunink:light-dark(#1b2340,#ffe58a);--card:light-dark(#ffffff,#1a1f2e);--line:light-dark(#e2e5ee,#2c3346);--chip:light-dark(#f1f3f8,#232a3b);--acc:#ff5a5f;--ww:#8a4fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sun);color:var(--sunink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px;letter-spacing:.02em}
+.lead{font-size:17px;margin:0 0 20px;max-width:34em}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:22px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:clamp(30px,4vw,42px);line-height:1;font-weight:900}
+.stats span{font-size:14px;font-weight:700}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs a{display:grid;place-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--sunink);color:inherit;text-decoration:none;font-weight:900;font-size:17px}
+.tabs a[aria-current=page]{background:var(--sunink);color:var(--sun)}
+.art svg{width:100%;height:auto;display:block}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.search{position:relative;flex:1 1 260px}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;stroke:var(--mut)}
+#q{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 14px 8px 44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip svg{width:18px;height:18px}
+.subs{width:100%}
+#count{margin-left:auto;color:var(--mut)}
+.hint{width:100%;margin:0;font-size:14px;color:var(--mut)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;font-weight:900;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:15px;font-weight:500;color:var(--mut)}
+.group+.group{margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:2px 11px;border-radius:999px}
+.own{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;border:1.5px solid currentColor}
+.own.me{color:#d9454a}
+.own.col{color:var(--mut)}
+.fav{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:50%;margin-block:-8px;margin-right:-10px}
+.fav svg{width:24px;height:24px}
+.fav[aria-pressed=true]{color:#f5a700}
+.fav[aria-pressed=true] path{fill:currentColor}
+h3{margin:0;font-size:20px;line-height:1.3;font-weight:900}
+.card p{margin:0;color:var(--mut);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;background:var(--chip);padding:2px 10px;border-radius:8px}
+.tags .gv{background:var(--sun);color:var(--sunink);font-weight:700}
+.tags .warn{background:none;border:1px dashed var(--acc);color:var(--acc)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.open{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+.open.alt{flex:0 1 auto;background:var(--chip);color:var(--ink)}
+.open:hover{background:var(--acc);color:#fff}
+.qr{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.empty{text-align:center;padding:48px 16px;color:var(--mut)}
+.empty b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--chip);font-weight:700}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--card);text-align:start;font-weight:700;z-index:1;border-right:1px solid var(--line)}
+th:first-child{background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.cb{display:inline-grid;place-items:center;min-width:64px;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--chip);color:var(--ink)}
+.cb.w{background:var(--ww);color:#fff}
+.cb.v{background:#1b2340;color:#fff}
+.cb.bad{outline:2px dashed var(--acc);outline-offset:2px}
+.cb:hover{background:var(--acc);color:#fff}
+.na{color:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.foot{background:var(--sun);color:var(--sunink)}
+.foot p{margin:0;max-width:60em}
+.modal{position:fixed;inset:0;background:rgba(10,14,30,.6);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}
+.box{background:#fff;color:#1b2340;border-radius:20px;padding:24px;width:min(380px,100%);text-align:center}
+.box h3{margin-bottom:12px}
+#qrimg svg{width:100%;height:auto;max-width:280px}
+.box small{display:block;color:#566079;word-break:break-all;margin:8px 0 16px;max-height:4.8em;overflow:hidden}
+.box button{min-height:44px;padding:0 28px;border-radius:12px;border:0;background:#1b2340;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pk{min-height:46px;padding:0 14px;border-radius:12px;border:2px dashed #0f9b74;background:none;color:#0f9b74;font:inherit;font-weight:700;cursor:pointer}
+.pk[aria-pressed=true]{border-style:solid;background:#0f9b74;color:#fff}
+.cb.sel{box-shadow:0 0 0 3px #0f9b74;position:relative}
+.cb.sel::after{content:"✓";position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#0f9b74;color:#fff;font-size:13px;line-height:20px}
+.selhint{font-size:14px;color:var(--mut)}
+body.haspack{padding-bottom:84px}
+.packbar{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:8;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;background:#0f9b74;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.packbar button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#0b6b51;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+.box.wide{width:min(660px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;text-align:start}
+.box label{display:block;font-weight:700;margin-bottom:12px}
+.box input,.box textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e5;background:#fff;color:#1b2340}
+.box textarea{resize:vertical}
+.plist{margin:0 0 14px;padding:0;list-style:none;counter-reset:p}
+.plist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #e2e5ee;counter-increment:p}
+.plist li::before{content:counter(p);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0f9b74;color:#fff;font-weight:700;font-size:14px;margin-top:4px}
+.plist li>div{flex:1}
+.plist input{margin-top:6px;padding:8px 10px}
+.box .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.box .row input{flex:1 1 200px;margin:0;width:auto}
+.box button.ghost,.plist button{background:#eef0f6;color:#1b2340}
+.plist button{min-height:40px;padding:0 12px;border-radius:10px;border:0;font:inherit;cursor:pointer}
+.box button.go{background:#0f9b74}
+.box details{margin:6px 0 10px}
+.box summary{cursor:pointer;font-weight:700;min-height:32px}
+.psaved{list-style:none;margin:0;padding:0}
+.psaved li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e2e5ee}
+.psaved li span{flex:1}
+.psaved button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#eef0f6;color:#1b2340;font:inherit;cursor:pointer}
+#pmsg{margin:0;min-height:1.6em;color:#0b6b51;font-weight:700}
+.box h4{margin:16px 0 6px;font-size:17px}
+.sheet{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow-y:auto}
+.sheet header{text-align:start;border-bottom:3px solid #ffd43b;padding-bottom:10px;margin-bottom:14px}
+.sheet header h3{margin:0;font-size:26px}
+.sheet header p{margin:4px 0 0;color:#566079}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.qi{border:1px solid #e2e5ee;border-radius:14px;padding:12px;text-align:center}
+.qi svg{width:100%;max-width:170px;height:auto}
+.qi b{display:block;font-size:16px;line-height:1.35}
+.qi span{display:block;font-size:14px;color:#566079}
+.sheet .tip{font-size:14px;color:#566079;margin:0 0 12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{display:none}#count{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>我的教學工具箱</h1>
+      <p class="lead">分成教學工具、國語教材、數學教材三類。國語和數學可以依年級和版本找，點一下就能用，也能產生 QR code，或組成家長練習包。</p>
+      <div class="stats" id="stats"></div>
+      <nav class="tabs" aria-label="切換類別">
+        <a href="#tools" id="tab-tools">教學工具</a>
+        <a href="#chinese" id="tab-chinese">國語教材</a>
+        <a href="#math" id="tab-math">數學教材</a>
+      </nav>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 320">
+        <ellipse cx="215" cy="292" rx="185" ry="18" fill="#1b2340" opacity=".16"/>
+        <g transform="rotate(-6 200 150)">
+          <rect x="70" y="40" width="270" height="200" rx="24" fill="#1b2340"/>
+          <rect x="84" y="54" width="242" height="172" rx="12" fill="#ffffff"/>
+          <rect x="98" y="68" width="100" height="66" rx="10" fill="#e2683c"/>
+          <rect x="212" y="68" width="100" height="66" rx="10" fill="#3f6be8"/>
+          <rect x="98" y="146" width="100" height="66" rx="10" fill="#0f9b74"/>
+          <rect x="212" y="146" width="100" height="66" rx="10" fill="#8a4fd6"/>
+          <rect x="108" y="80" width="50" height="8" rx="4" fill="#fff" opacity=".9"/>
+          <rect x="222" y="80" width="60" height="8" rx="4" fill="#fff" opacity=".9"/>
+          <rect x="108" y="158" width="44" height="8" rx="4" fill="#fff" opacity=".9"/>
+          <rect x="222" y="158" width="54" height="8" rx="4" fill="#fff" opacity=".9"/>
+          <circle cx="178" cy="114" r="10" fill="#fff" opacity=".35"/>
+          <path d="M248 100l14 14 22-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 196q20-26 40 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <circle cx="262" cy="190" r="14" fill="none" stroke="#fff" stroke-width="7"/>
+        </g>
+        <g>
+          <path d="M28 236l40-12 40 12-40 12z" fill="#ffe58a"/>
+          <path d="M28 236v44l40 12v-44z" fill="#ff5a5f"/>
+          <path d="M108 236v44l-40 12v-44z" fill="#d9454a"/>
+          <text x="48" y="281" font-size="28" font-weight="900" fill="#fff" font-family="Noto Sans TC,sans-serif">ㄅ</text>
+        </g>
+        <g>
+          <path d="M300 232l38-11 38 11-38 11z" fill="#c9d6ff"/>
+          <path d="M300 232v42l38 11v-42z" fill="#3f6be8"/>
+          <path d="M376 232v42l-38 11v-42z" fill="#2f55c4"/>
+          <text x="306" y="273" font-size="26" font-weight="900" fill="#fff" font-family="sans-serif">9×9</text>
+        </g>
+        <g transform="rotate(-28 250 268)">
+          <rect x="150" y="258" width="170" height="20" rx="4" fill="#ffb703"/>
+          <rect x="150" y="258" width="170" height="7" rx="3" fill="#ffd166"/>
+          <rect x="300" y="258" width="24" height="20" fill="#ff8fa3"/>
+          <path d="M150 258l-26 10 26 10z" fill="#f2d6b3"/>
+          <path d="M132 265l-8 3 8 3z" fill="#1b2340"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="sec-tools">
+  <nav class="band bar" style="padding-block:16px" aria-label="篩選工具">
+    <div class="wrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" type="search" placeholder="搜尋工具，例如：注音、乘法、情緒" aria-label="搜尋工具">
+      </div>
+      <select id="grade" aria-label="年級">
+        <option value="">全部年級</option>
+        <option value="一">小一</option><option value="二">小二</option><option value="三">小三</option>
+        <option value="四">小四</option><option value="五">小五</option><option value="六">小六</option>
+      </select>
+      <select id="ver" aria-label="版本">
+        <option value="">全部版本</option>
+        <option>康軒</option><option>南一</option><option>翰林</option>
+      </select>
+      <div class="chips" id="owns"></div>
+      <button class="chip" id="favonly" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8 6.6 19.7l1.2-5.9L3.4 9.7l6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>只看收藏</button>
+      <div class="chips subs" id="subs"></div>
+      <p class="hint"><span id="ghint">選了年級或版本時，不分年級、不分版本的通用教材也會一起顯示。</span><span id="count" aria-live="polite"></span></p>
+    </div>
+  </nav>
+  <main class="band">
+    <div class="wrap" id="groups"></div>
+  </main>
+</section>
+
+<section id="sec-lessons" hidden>
+  <nav class="band bar" style="padding-block:16px" aria-label="選擇冊別">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <h2 style="width:100%;margin:0">康軒國語課次教材<small>小一・依課次整理</small></h2>
+      <div class="chips" id="books"></div>
+      <button class="pk" id="selmode" aria-pressed="false">勾選練習加入練習包</button>
+      <span class="selhint" id="selhint">打開勾選後，點表格裡的按鈕就會加入練習包，不會開啟連結。</span>
+    </div>
+  </nav>
+  <main class="band">
+    <div class="wrap">
+      <h2 id="bookTitle"></h2>
+      <div class="scroll"><table id="lessonTable"></table></div>
+      <div class="legend">
+        <span><i style="background:var(--ww)"></i>Wordwall 遊戲</span>
+        <span><i style="background:#1b2340"></i>影片</span>
+        <span><i style="background:var(--chip);border:1px solid var(--line)"></i>其他網頁</span>
+        <span id="badNote"></span>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>資料整理自 Notion 的上課工具、特需課程教材、小二數學和國語學習頁面（2026 年 12 月）。標示「收藏」的工具是其他老師的作品，版權屬於原作者。紅色虛線框的連結可能貼錯，請再確認。</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h3 id="mt"></h3>
+    <div id="qrimg"></div>
+    <small id="murl"></small>
+    <button id="mclose">關閉</button>
+  </div>
+</div>
+
+<div class="packbar" id="packbar" hidden>
+  <span id="pcount"></span>
+  <button id="popen">查看與分享</button>
+</div>
+
+<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="box wide">
+    <h3 id="pt">家長練習包</h3>
+    <label for="ptitle">標題
+      <input id="ptitle" type="text">
+    </label>
+    <label for="pintro">給家長的說明
+      <textarea id="pintro" rows="2"></textarea>
+    </label>
+    <ol class="plist" id="plist"></ol>
+    <div class="row">
+      <button class="go" id="pcopy">複製 LINE 訊息</button>
+      <button id="pqr">顯示 QR 卡片</button>
+    </div>
+    <p id="pmsg" aria-live="polite"></p>
+    <details>
+      <summary>訊息預覽（複製失敗時可以從這裡手動複製）</summary>
+      <textarea id="pprev" rows="8" readonly aria-label="LINE 訊息預覽"></textarea>
+    </details>
+    <h4>常用組合</h4>
+    <div class="row">
+      <input id="pname" type="text" placeholder="組合名稱，例如：第 3 課回家練習" aria-label="組合名稱">
+      <button id="psave">存起來</button>
+    </div>
+    <ul class="psaved" id="psaved"></ul>
+    <div class="row" style="justify-content:space-between;margin-top:16px">
+      <button class="ghost" id="pclear">清空練習包</button>
+      <button id="pclose">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="sht">
+  <div class="box sheet">
+    <header><h3 id="sht"></h3><p id="sintro"></p></header>
+    <div class="qgrid" id="qgrid"></div>
+    <p class="tip">用手機相機掃 QR code 就能打開練習。這張卡片可以截圖傳給家長。</p>
+    <button id="sclose">關閉</button>
+  </div>
+</div>
+
+<script>/* qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) */
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+{
+const PL={Claude:'#e2683c',ChatGPT:'#0f9b74',Gemini:'#3f6be8',Wordwall:'#8a4fd6',Canva:'#00a3b4','網站':'#56607a'};
+const GM='https://gemini.google.com/share/';
+const TABS={
+ tools:{subs:['情緒與社會技巧','備課與出題','評量','班級活動','老師小工具']},
+ chinese:{subs:['國語']},
+ math:{subs:['數學']}
+};
+const cur=()=>{const h=location.hash.slice(1);return h==='lessons'?'chinese':(TABS[h]?h:'tools')};
+// own: 1 自製, 0 收藏; g: 年級（空＝不分年級）; v: 版本（空＝通用）
+const T=[
+ {n:'生字大挑戰',sub:'國語',pl:'網站',own:1,g:['一'],v:'康軒',u:'一上 第 1–6 課',d:'74 個生字，可以看圖、跟著唸、看筆順、手寫和小考，老師可以看練習紀錄。',url:'https://shusky1030.github.io/hanzi-challenge/'},
+ {n:'注音符號練習（一）',sub:'國語',pl:'Canva',own:1,g:['一'],v:'',u:'注音',d:'小一注音符號練習。',url:'https://ajsky.my.canva.site/dagzyhflyeq'},
+ {n:'注音符號練習（二）',sub:'國語',pl:'Canva',own:1,g:['一'],v:'',u:'注音',d:'小一注音符號練習。',url:'https://ajsky001.my.canva.site/dag1qwlzuei'},
+ {n:'注音符號練習（三）',sub:'國語',pl:'Canva',own:1,g:['一'],v:'',u:'注音',d:'小一注音符號練習。',url:'https://ajsky001.my.canva.site/dag1pfejvlg4'},
+ {n:'37 個注音符號學習軟體',sub:'國語',pl:'網站',own:0,g:['一'],v:'',u:'注音',d:'37 個注音符號、簡單雙拼及結合韻。',url:'https://aday0123.github.io/teach/zhuyinBasic.html'},
+ {n:'視知覺遊戲：找出注音',sub:'國語',pl:'網站',own:0,g:['一'],v:'',u:'首冊注音',d:'在圖中找出注音符號的視知覺遊戲。',url:'https://sites.google.com/view/se365/%E5%85%A8%E7%89%88%E6%9C%AC%E9%81%A9%E7%94%A8/%E9%A6%96%E5%86%8A%E6%B3%A8%E9%9F%B3/%E8%A6%96%E7%9F%A5%E8%A6%BA%E9%81%8A%E6%88%B2%E5%B0%8B%E6%89%BE%E6%B3%A8%E9%9F%B3'},
+ {n:'國字注音生成器',sub:'國語',pl:'Gemini',own:0,g:[],v:'',d:'幫國字加上注音。',url:GM+'a7d2c573d2e1'},
+ {n:'國字注音變成練習卷',sub:'國語',pl:'網站',own:0,by:'南一',g:[],v:'',d:'把國字注音轉成練習卷。',url:'https://zhuyincloze.nani.com.tw/'},
+ {n:'課文朗讀檢核系統',sub:'國語',pl:'網站',own:0,g:[],v:'',d:'檢核學生的課文朗讀。',url:'https://reurl.cc/EbmvrR'},
+ {n:'生字教材工具箱',sub:'國語',pl:'Gemini',own:0,g:[],v:'',d:'製作生字教材。',url:GM+'516a82912d44'},
+ {n:'識字大冒險',sub:'國語',pl:'網站',own:0,g:[],v:'',d:'識字遊戲，另有後台版可以設定內容。',url:'https://sesns365.github.io/ccwordgame/',x:[{t:'後台版',url:GM+'8a963d20fcd0'}]},
+ {n:'語文大富翁',sub:'國語',pl:'網站',own:0,g:[],v:'',d:'大富翁形式的語文遊戲，可以多人對戰。',url:'https://script.google.com/macros/s/AKfycbxBJKxvV3yVF9Z9HM-l4dDQH9GIJuxxZ7mLhDx7zcBNms5t11FUfniRJP9YtWK7UxIo/exec?folder=%E3%80%90%E8%AA%9E%E6%96%87%E5%A4%A7%E5%AF%8C%E7%BF%81%E3%80%91&file=Gemini%E8%AA%9E%E6%96%87%E5%A4%A7%E5%AF%8C%E7%BF%81V4_%E5%A4%9A%E4%BA%BA%E5%B0%8D%E6%88%B0%E7%89%88.html'},
+ {n:'書商文意測驗段落練習器',sub:'國語',pl:'Gemini',own:0,g:[],v:'',d:'文意測驗的段落練習。',url:GM+'1699f6205c4a'},
+
+ {n:'乘法小島',sub:'數學',pl:'Claude',own:1,g:['二'],v:'南一',u:'二上 第 7、9 單元',d:'九九乘法，依課本順序開放小島，有看圖數數、口訣、選擇和限時挑戰，可以設定難度。',url:'https://shusky1030.github.io/chengfa-island/'},
+ {n:'時鐘夜市',sub:'數學',pl:'網站',own:1,g:['二'],v:'南一',u:'二上 第 8 單元 幾時幾分',d:'在夜市攤位練習看時鐘，有時鐘學堂和可以撥動的大時鐘，老師可以產生學習單。',url:'https://shusky1030.github.io/clock-night-market/'},
+ {n:'數到 300（一）',sub:'數學',pl:'Gemini',own:1,g:['二'],v:'南一',u:'第 1 單元',d:'數到 300 的練習。',url:GM+'f39884ff1f30'},
+ {n:'數到 300（二）',sub:'數學',pl:'Gemini',own:1,g:['二'],v:'南一',u:'第 1 單元',d:'數到 300 的練習。',url:GM+'8be8c5a478a1'},
+ {n:'除法步步教計算機',sub:'數學',pl:'Gemini',own:1,g:['三'],v:'翰林',w:'版本待確認',d:'一步一步練習除法計算。',url:GM+'27a4219c9266'},
+ {n:'錯題救星',sub:'數學',pl:'Gemini',own:1,g:[],v:'',d:'數學錯題練習。',url:GM+'c6b950a8302e'},
+ {n:'數學文字題輔助圖表產生器',sub:'數學',pl:'Gemini',own:0,g:[],v:'',d:'把文字題畫成輔助理解的圖表。',url:GM+'f7ea1995dfec'},
+ {n:'除法產生器與線上計算練習',sub:'數學',pl:'Gemini',own:0,g:[],v:'',d:'產生除法題目，在線上練習計算。',url:GM+'96c055a42ac9'},
+
+ {n:'情緒表情闖關活動',sub:'情緒與社會技巧',pl:'Canva',own:1,d:'認識情緒表情的闖關活動。',url:'https://ajsky001.my.canva.site/dag3pdcxrfk'},
+ {n:'情緒轉念五子棋',sub:'情緒與社會技巧',pl:'Gemini',own:1,d:'用五子棋練習轉換想法。',url:GM+'dacf850d066c'},
+ {n:'校園情緒實驗室',sub:'情緒與社會技巧',pl:'Gemini',own:1,d:'校園情境中的情緒練習。',url:GM+'a3e28c4a035a'},
+ {n:'心情偵探隊',sub:'情緒與社會技巧',pl:'ChatGPT',own:1,d:'班級用的情緒辨識活動。',url:'https://mood-detectives-classroom.ajsky1030.chatgpt.site/'},
+ {n:'情緒實驗室',sub:'情緒與社會技巧',pl:'ChatGPT',own:1,d:'情緒辨識和調節的練習。',url:'https://emotion-detectives-class-1014.ajsky1030.chatgpt.site/'},
+ {n:'情緒轉念四子棋',sub:'情緒與社會技巧',pl:'網站',own:0,d:'用四子棋練習轉換想法。',url:'https://senst365.github.io/shiftperspective/'},
+
+ {n:'阿亮校長出題助手',sub:'備課與出題',pl:'網站',own:0,by:'阿亮校長',d:'協助出題。',url:'https://reurl.cc/Ebm2Kv',x:[{t:'第二個連結',url:'https://reurl.cc/8beyG4'}]},
+ {n:'改題機器人及 Word 轉換神器',sub:'備課與出題',pl:'網站',own:0,by:'阿凱老師',d:'改寫題目，並轉換成 Word 檔。',url:'https://www.notion.so/hs1250/2026-03-21-AI-Word-32ab2e6d6dda80f9b6d2f807a4c26ced'},
+ {n:'AI 備課工具',sub:'備課與出題',pl:'網站',own:0,d:'特教備課工具集。',url:'https://spedmix.pages.dev/#detail/special-needs'},
+ {n:'社會技巧備課大師',sub:'備課與出題',pl:'網站',own:0,d:'社會技巧課程備課。',url:'https://spedmix.pages.dev/social-skills'},
+ {n:'圖解超人特訓班',sub:'備課與出題',pl:'網站',own:0,d:'圖解教材製作。',url:'https://reurl.cc/Vm2oDZ'},
+
+ {n:'行為問題篩選量表 AI 自動計分',sub:'評量',pl:'網站',own:0,d:'行為問題篩選量表自動計分。',url:'https://babufami2020.blogspot.com/2026/03/blog-post_5.html'},
+
+ {n:'爆笑抽籤',sub:'班級活動',pl:'網站',own:0,d:'課堂抽籤。',url:'https://reurl.cc/5b3qLv',x:[{t:'第二個連結',url:'https://reurl.cc/MM2dYX'}]},
+ {n:'聖誕活動百寶箱',sub:'班級活動',pl:'Gemini',own:0,by:'Sonia 老師',d:'聖誕節班級活動。',url:GM+'e6e97b02e3be'},
+
+ {n:'reurl 縮網址',sub:'老師小工具',pl:'網站',own:0,d:'把長網址縮短，方便給學生輸入。',url:'https://reurl.cc/main/tw'},
+ {n:'Netlify Drop',sub:'老師小工具',pl:'網站',own:0,d:'把 HTML 檔拖進去，就能產生網址。',url:'https://app.netlify.com/drop'},
+ {n:'圖片文字編輯器 第 5 版',sub:'老師小工具',pl:'網站',own:0,by:'翟神',d:'編輯圖片上的文字。',url:'https://kevinchaiimagetoword-v5.netlify.app/'}
+].map((x,i)=>({id:'k'+i,g:[],v:'',...x}));
+
+// 課次表：r=reurl w=Wordwall v=vimeo p=vimeo 播放器 u=完整網址；前面加 ! 表示可能貼錯
+const BOOKS=[
+ {id:'115a',t:'115 學年 首冊（注音）',c:['筆順・書寫','注音配對','課文唸讀','視知覺遊戲'],r:[
+  ['L1 ㄇㄠ ㄇㄧ','r:RRYvjD','w:118306957','v:968462950/42ed09fae6','u:'+T[5].url],
+  ['L2 ㄜˊ ㄅㄠˇ ㄅㄠ˙','r:nxlNxD','w:118464095','v:968463338/f1db1a498a'],
+  ['L3 ㄏㄜˊ ㄇㄚˇ','r:90bvnd','w:118744791','v:968463594/bb28e10181'],
+  ['L4 ㄒㄧㄠˋ ㄒㄧㄒㄧ','r:dOp3Xz','w:119070108','v:968474764/5072a8a63c'],
+  ['L5 ㄑㄧㄠˋ ㄑㄧㄠˋ ㄅㄢˇ','r:1lzAXY','w:119767399','v:968474929/034b390ddb'],
+  ['L6 ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄌㄠˇ ㄕ','r:RRQpo6','w:120195788','v:968475094/e0382572fc'],
+  ['L7 ㄍㄨㄟ ㄊㄨˋ ㄙㄞˋ ㄆㄠˇ','r:dOlb5q','w:120372503','v:968482093/5180f81ae0'],
+  ['L8 ㄅㄚˊ ㄌㄨㄛˊ ㄅㄛ˙','r:dOg5g8','w:120552012','v:968482256/30b165740a'],
+  ['聲調練習（一、四聲）','','w:120373066']]},
+ {id:'115b',t:'115 學年 第一冊（一上）',c:['筆順・書寫','課文唸讀','課文歌唱','圖詞配對','圖字結合'],r:[
+  ['L1 拍拍手','r:dOEYmM','v:924919501/28de9668ae','p:575253021','w:121331603','w:121331649'],
+  ['L2 這是誰的','r:dOEYmM','v:924917880/3c39a90ef2','p:575253079','w:122655701','w:123014366'],
+  ['L3 秋千','r:dOEYmM','v:924917913/c437ab6d95','p:575252115','w:123605759','w:123605765'],
+  ['L4 大個子，小個子','r:dOEYmM','v:924918035/a69c0ecdfa','p:575252385','w:124372012','w:124372014'],
+  ['L5 比一比','r:dOEYmM','','p:575252532'],
+  ['L6 小路','r:dOEYmM','','p:575252650']]},
+ {id:'114a',t:'114 學年 一上',c:['筆順・書寫','圖詞配對','課文唸讀','生字認讀','注音配對'],r:[
+  ['L1 小船','r:ORMyj7','w:103551993','r:Eb62m1','!w:103706286'],
+  ['L2 印手印','r:8bvgeX','w:102755747','r:ZlVQ26','w:103706289'],
+  ['L3 吹泡泡','r:ZlVnkV','w:103282793','r:jmyqVq','!w:103706286','w:104319270'],
+  ['L4 你好','r:vKvnRA','w:103692137','r:eVy9QL','!w:103706286','w:104310671'],
+  ['L5 外星人','r:EbQWog','w:104242172','r:gnYx4R','w:104242174','w:104309965'],
+  ['L6 小金魚','r:R9RQVG','w:104650921','r:dqOv42','w:104650926'],
+  ['L7 紅紅的春','r:2l7OgO','w:104859356','r:4bYGVY','w:104859358','w:104865036'],
+  ['注音符號筆順','r:8bbd6R']]},
+ {id:'114b',t:'114 學年 一下',c:['筆順・書寫','圖詞配對','課文唸讀','生字認讀','注音配對','生詞聽放','生字拆字','字詞配對','搜字遊戲'],r:[
+  ['L1 太陽是充電機','r:Dba2V6','w:108092195','r:AbxrVK','w:108092200','','w:108093017'],
+  ['L2 春雨是什麼顏色','r:bd4qDy','w:108663212','r:LQYO84','w:108663202','w:108496565','w:108663222','w:108496562'],
+  ['L3 山中音樂會','r:Q2pjlq','w:109232779','r:rKpqMr','','w:108837715','w:108839479'],
+  ['L4 書是我的好朋友','r:53qEQz','','r:bNMrMo'],
+  ['L5 風喜歡和我玩','r:GabAVd','!w:109706023','r:GabAex','','','w:109704885','w:109705838'],
+  ['L6 鄰居的小孩','','','r:dp9W3V'],
+  ['L7 畫畫','r:r0Emyk','!w:109706023','r:R28XVg','w:114523581','w:114535232'],
+  ['L8 給松鼠的卡片','r:3kRYEj','w:114522273','r:aXRGY3','w:114531412','w:114535641','','w:112767455','w:112767363','w:112767722'],
+  ['L9 張奶奶的寶貝','r:j6Oj42','w:113221775','r:6Ge3Rk','w:114531410','w:113236143'],
+  ['L10 井裡的小青蛙','r:M2QXzW','w:114522582','r:aXYaEl','','w:114536405'],
+  ['L11 吃星星的小鴨子','r:vEzmoe','w:114522562','r:L2OXee'],
+  ['L12 快樂不止一半','r:Z2k1zl','w:114522567','r:53x8aV']]}
+];
+const SHORT={'115a':'首冊','115b':'一上','114a':'一上','114b':'一下'};
+for(const b of BOOKS)b.s=SHORT[b.id];
+const BASE={r:'https://reurl.cc/',w:'https://wordwall.net/tc/resource/',v:'https://vimeo.com/',p:'https://player.vimeo.com/video/',u:''};
+const cell=s=>{if(!s)return null;const bad=s[0]==='!';if(bad)s=s.slice(1);const k=s[0];return{k,bad,url:BASE[k]+s.slice(2)}};
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st={q:'',g:'',v:'',own:'',sub:'',fav:false,book:'115a'};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('toolbox-favs2')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('toolbox-favs2',JSON.stringify([...favs]))}catch(e){}};
+const star='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8 6.6 19.7l1.2-5.9L3.4 9.7l6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+const nLinks=BOOKS.reduce((a,b)=>a+b.r.reduce((s,r)=>s+r.slice(1).filter(Boolean).length,0),0);
+const nIn=t=>T.filter(x=>TABS[t].subs.includes(x.sub)).length;
+$('stats').innerHTML=[[nIn('tools'),'教學工具'],[nIn('chinese'),'國語工具'],[nLinks,'國語課次連結'],[nIn('math'),'數學工具']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+$('owns').innerHTML=[['1','自製'],['0','收藏']].map(([v,l])=>`<button class="chip" data-o="${v}" aria-pressed="false">${l}</button>`).join('');
+$('subs').innerHTML=['全部',...TABS.tools.subs].map((s,i)=>`<button class="chip" data-s="${i?s:''}" aria-pressed="${i===0}">${s}</button>`).join('');
+
+const GL=g=>g.length?g.map(x=>'小'+x).join('、'):'';
+function match(x){
+  const q=st.q.trim().toLowerCase();
+  if(q&&!(x.n+x.d+x.sub+(x.by||'')+x.v+(x.u||'')+x.pl).toLowerCase().includes(q))return false;
+  const t=cur();
+  if(!TABS[t].subs.includes(x.sub))return false;
+  if(t!=='tools'&&st.g&&x.g.length&&!x.g.includes(st.g))return false;
+  if(t!=='tools'&&st.v&&x.v&&x.v!==st.v)return false;
+  if(st.own!==''&&String(x.own)!==st.own)return false;
+  if(t==='tools'&&st.sub&&x.sub!==st.sub)return false;
+  if(st.fav&&!favs.has(x.id))return false;
+  return true;
+}
+function card(x){
+  const acad=x.sub==='國語'||x.sub==='數學';
+  const tags=acad?[`<span class="gv">${esc(GL(x.g)||'不分年級')}</span>`,`<span class="gv">${esc(x.v||'通用版本')}</span>`]:[];
+  if(x.u)tags.push(`<span>${esc(x.u)}</span>`);
+  if(x.w)tags.push(`<span class="warn">${esc(x.w)}</span>`);
+  const extra=(x.x||[]).map(e=>`<a class="open alt" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)}</a>`).join('');
+  return `<article class="card" style="--c:${PL[x.pl]}">
+    <div class="top"><span class="pill">${esc(x.pl)}</span><span class="own ${x.own?'me':'col'}">${x.own?'自製':'收藏'+(x.by?'・'+esc(x.by):'')}</span>
+      <button class="fav" data-f="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="收藏 ${esc(x.n)}">${star}</button></div>
+    <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+    ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+    <div class="act"><a class="open" href="${esc(x.url)}" target="_blank" rel="noopener">開啟工具</a>${extra}<button class="qr" data-qr="${x.id}">QR code</button><button class="pk" data-p="${x.id}" aria-pressed="${inPack(x.id)}">${inPack(x.id)?'✓ 已加入練習包':'＋ 加入練習包'}</button></div>
+  </article>`;
+}
+function drawTools(){
+  const t=cur(),list=T.filter(match),total=nIn(t);
+  $('count').textContent=` 目前顯示 ${list.length} / ${total} 個。`;
+  const grp=(h,items)=>items.length?`<section class="group"><h2>${h}<small>${items.length} 個</small></h2><div class="grid">${items.map(card).join('')}</div></section>`:'';
+  const html=t==='tools'
+    ?TABS.tools.subs.map(s=>grp(s,list.filter(x=>x.sub===s).sort((a,b)=>b.own-a.own))).join('')
+    :grp(t==='chinese'?'國語工具・我做的':'數學工具・我做的',list.filter(x=>x.own))+grp(t==='chinese'?'國語工具・收藏的':'數學工具・收藏的',list.filter(x=>!x.own));
+  $('groups').innerHTML=html||`<div class="empty"><b>找不到符合的工具</b>換個關鍵字，或把篩選條件放寬一些。</div>`;
+}
+function drawBook(){
+  const b=BOOKS.find(x=>x.id===st.book);
+  $('books').innerHTML=BOOKS.map(x=>`<button class="chip" data-b="${x.id}" aria-pressed="${x.id===st.book}">${x.t}</button>`).join('');
+  $('bookTitle').innerHTML=`${esc(b.t)}<small>康軒國語・小一</small>`;
+  let bad=0;
+  $('lessonTable').innerHTML=`<thead><tr><th>課次</th>${b.c.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+b.r.map(r=>`<tr><td>${esc(r[0])}</td>${b.c.map((_,i)=>{
+    const c=cell(r[i+1]);if(!c)return '<td><span class="na">—</span></td>';
+    if(c.bad)bad++;
+    const lab=c.k==='w'?'玩':(c.k==='v'||c.k==='p')?'播放':'開啟';
+    const cls=c.k==='w'?'w':(c.k==='v'||c.k==='p')?'v':'';
+    const id=`${b.id}-${r[0]}-${b.c[i]}`,nm=`${b.s} ${r[0]}・${b.c[i]}`;
+    return `<td><a class="cb ${cls}${c.bad?' bad':''}${inPack(id)?' sel':''}" href="${esc(c.url)}" target="_blank" rel="noopener" data-l="${esc(id)}" data-n="${esc(nm)}"${c.bad?' title="可能貼錯，請確認"':''}>${lab}</a></td>`;
+  }).join('')}</tr>`).join('')+'</tbody>';
+  $('badNote').textContent=bad?`紅色虛線框：和其他課用同一個連結，可能貼錯（${bad} 個）`:'';
+}
+function route(){
+  const t=cur(),tools=t==='tools';
+  for(const k in TABS)$('tab-'+k).setAttribute('aria-current',k===t?'page':'false');
+  $('grade').hidden=$('ver').hidden=$('ghint').hidden=tools;
+  $('subs').hidden=!tools;
+  $('sec-lessons').hidden=t!=='chinese';
+  $('q').placeholder=tools?'搜尋工具，例如：情緒、出題、抽籤':t==='chinese'?'搜尋國語教材，例如：注音、生字':'搜尋數學教材，例如：乘法、時鐘';
+  drawTools();if(t==='chinese')drawBook();
+}
+
+$('q').addEventListener('input',e=>{st.q=e.target.value;drawTools()});
+$('grade').addEventListener('change',e=>{st.g=e.target.value;drawTools()});
+$('ver').addEventListener('change',e=>{st.v=e.target.value;drawTools()});
+$('owns').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;st.own=st.own===b.dataset.o?'':b.dataset.o;for(const c of $('owns').children)c.setAttribute('aria-pressed',c.dataset.o===st.own);drawTools()});
+$('subs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sub=b.dataset.s;for(const c of $('subs').children)c.setAttribute('aria-pressed',c.dataset.s===st.sub);drawTools()});
+$('favonly').addEventListener('click',e=>{st.fav=!st.fav;e.currentTarget.setAttribute('aria-pressed',st.fav);drawTools()});
+$('books').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;st.book=b.dataset.b;drawBook()});
+
+// ===== 家長練習包 =====
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let pack=load('toolbox-pack',null)||{title:'在家練習',intro:'每天練習約 10 分鐘，點連結就能開始。',items:[]};
+let packs=load('toolbox-packs',[]);
+let selMode=false;
+function inPack(id){return pack.items.some(i=>i.id===id)}
+const refresh=()=>{drawTools();if(cur()==='chinese')drawBook()};
+function drawBar(){const n=pack.items.length;$('packbar').hidden=!n;document.body.classList.toggle('haspack',n>0);$('pcount').textContent=`練習包：${n} 個練習`}
+function savePack(){save('toolbox-pack',pack);drawBar();$('pprev').value=msg()}
+function togglePack(it){const i=pack.items.findIndex(x=>x.id===it.id);if(i>=0)pack.items.splice(i,1);else pack.items.push({...it,note:''});savePack();return i<0}
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const msg=()=>[`${pack.title}（${today()}）`,pack.intro,'',...pack.items.map((x,i)=>`${i+1}. ${x.n}${x.note?'\n   '+x.note:''}\n   ${x.url}`)].filter((s,i)=>s||i===2).join('\n');
+function drawPanel(){
+  $('ptitle').value=pack.title;$('pintro').value=pack.intro;
+  $('plist').innerHTML=pack.items.map((x,i)=>`<li><div><b>${esc(x.n)}</b><input type="text" id="pn-${i}" data-ni="${i}" value="${esc(x.note)}" placeholder="加一句提醒，例如：練 2、5 的乘法" aria-label="${esc(x.n)} 的提醒"></div><button data-rm="${i}">移除</button></li>`).join('');
+  $('pmsg').textContent=pack.items.length?'':'練習包是空的，請先在工具卡片或課次表加入練習。';
+  $('pprev').value=msg();
+  $('psaved').innerHTML=packs.length?packs.map((p,i)=>`<li><span>${esc(p.name)}（${p.items.length} 個）</span><button data-ld="${i}">載入</button><button data-del="${i}">刪除</button></li>`).join(''):'<li><span style="color:#566079">還沒有存過組合。</span></li>';
+}
+function qrSvg(u){if(!window.qrcode)return '<span>QR code 無法產生</span>';const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+function showSheet(){
+  $('sht').textContent=`${pack.title}（${today()}）`;$('sintro').textContent=pack.intro;
+  $('qgrid').innerHTML=pack.items.map((x,i)=>`<div class="qi">${qrSvg(x.url)}<b>${i+1}. ${esc(x.n)}</b>${x.note?`<span>${esc(x.note)}</span>`:''}</div>`).join('');
+  $('smodal').classList.add('on');$('sclose').focus();
+}
+$('popen').addEventListener('click',()=>{drawPanel();$('pmodal').classList.add('on');$('pclose').focus()});
+$('ptitle').addEventListener('input',e=>{pack.title=e.target.value;savePack()});
+$('pintro').addEventListener('input',e=>{pack.intro=e.target.value;savePack()});
+$('plist').addEventListener('input',e=>{const i=e.target.dataset.ni;if(i!==undefined){pack.items[i].note=e.target.value;savePack()}});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;pack.items.splice(+b.dataset.rm,1);savePack();drawPanel();refresh()});
+$('pcopy').addEventListener('click',()=>{
+  const fail=()=>{const d=$('pprev').closest('details');d.open=true;$('pprev').focus();$('pprev').select();$('pmsg').textContent='無法自動複製，請在下方預覽裡全選後複製。'};
+  if(!pack.items.length){$('pmsg').textContent='練習包是空的。';return}
+  try{navigator.clipboard.writeText(msg()).then(()=>{$('pmsg').textContent='已複製，可以貼到 LINE 了。'},fail)}catch(e){fail()}
+});
+$('pqr').addEventListener('click',()=>{if(!pack.items.length){$('pmsg').textContent='練習包是空的。';return}showSheet()});
+$('psave').addEventListener('click',()=>{
+  if(!pack.items.length){$('pmsg').textContent='練習包是空的，沒有東西可以存。';return}
+  const name=$('pname').value.trim()||pack.title;
+  const rec={name,title:pack.title,intro:pack.intro,items:pack.items.map(x=>({...x}))};
+  const i=packs.findIndex(p=>p.name===name);i>=0?packs[i]=rec:packs.push(rec);
+  save('toolbox-packs',packs);$('pname').value='';drawPanel();$('pmsg').textContent=`已存成「${name}」。`;
+});
+$('psaved').addEventListener('click',e=>{
+  const l=e.target.closest('[data-ld]'),d=e.target.closest('[data-del]');
+  if(l){const p=packs[+l.dataset.ld];pack={title:p.title,intro:p.intro,items:p.items.map(x=>({...x}))};savePack();drawPanel();refresh();$('pmsg').textContent=`已載入「${p.name}」。`}
+  if(d){const p=packs.splice(+d.dataset.del,1)[0];save('toolbox-packs',packs);drawPanel();$('pmsg').textContent=`已刪除「${p.name}」。`}
+});
+$('pclear').addEventListener('click',()=>{pack.items=[];savePack();drawPanel();refresh()});
+$('pclose').addEventListener('click',()=>$('pmodal').classList.remove('on'));
+$('sclose').addEventListener('click',()=>$('smodal').classList.remove('on'));
+for(const m of ['pmodal','smodal'])$(m).addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('on')});
+$('selmode').addEventListener('click',e=>{selMode=!selMode;e.currentTarget.setAttribute('aria-pressed',selMode);e.currentTarget.textContent=selMode?'✓ 勾選中（再按一次結束）':'勾選練習加入練習包'});
+$('lessonTable').addEventListener('click',e=>{
+  const a=e.target.closest('a.cb');if(!a||!selMode)return;
+  e.preventDefault();
+  const on=togglePack({id:a.dataset.l,n:a.dataset.n,url:a.href});
+  a.classList.toggle('sel',on);
+});
+
+const modal=$('modal');
+function openQR(x){
+  $('mt').textContent=x.n;$('murl').textContent=x.url;
+  if(window.qrcode){const q=qrcode(0,'M');q.addData(x.url);q.make();$('qrimg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+  else $('qrimg').textContent='QR code 暫時無法產生，請使用下方連結。';
+  modal.classList.add('on');$('mclose').focus();
+}
+const closeQR=()=>modal.classList.remove('on');
+$('groups').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');
+  if(f){const id=f.dataset.f;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();f.setAttribute('aria-pressed',favs.has(id));if(st.fav)drawTools();return}
+  const p=e.target.closest('[data-p]');
+  if(p){const x=T.find(t=>t.id===p.dataset.p);const on=togglePack({id:x.id,n:x.n,url:x.url});p.setAttribute('aria-pressed',on);p.textContent=on?'✓ 已加入練習包':'＋ 加入練習包';return}
+  const q=e.target.closest('[data-qr]');
+  if(q)openQR(T.find(x=>x.id===q.dataset.qr));
+});
+$('mclose').addEventListener('click',closeQR);
+modal.addEventListener('click',e=>{if(e.target===modal)closeQR()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.querySelectorAll('.modal.on'))m.classList.remove('on')});
+addEventListener('hashchange',route);
+drawBar();
+route();
+}
+</script>
+</body>
+</html>
