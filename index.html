@@ -372,7 +372,9 @@ const T=[
 
  {n:'reurl 縮網址',sub:'老師小工具',pl:'網站',own:0,d:'把長網址縮短，方便給學生輸入。',url:'https://reurl.cc/main/tw'},
  {n:'Netlify Drop',sub:'老師小工具',pl:'網站',own:0,d:'把 HTML 檔拖進去，就能產生網址。',url:'https://app.netlify.com/drop'},
- {n:'圖片文字編輯器 第 5 版',sub:'老師小工具',pl:'網站',own:0,by:'翟神',d:'編輯圖片上的文字。',url:'https://kevinchaiimagetoword-v5.netlify.app/'}
+ {n:'圖片文字編輯器 第 5 版',sub:'老師小工具',pl:'網站',own:0,by:'翟神',d:'編輯圖片上的文字。',url:'https://kevinchaiimagetoword-v5.netlify.app/'},
+
+ {n:'乘法小島大對戰',sub:'數學',pl:'網站',own:1,g:['二'],v:'南一',u:'二上 第 7、9 單元',d:'九九乘法對戰遊戲：拔河、種果樹、傳炸彈。可以兩人同機或和電腦玩、辦班級淘汰賽，也可以用房號線上對戰、全班紅藍拔河。',url:'https://shusky1030.github.io/chengfa-island/arena/'}
 ].map(x=>({id:'t:'+x.n,g:[],v:'',...x}));
 // 舊版用排列順序當編號（k0、k1…），第 6 個是已移除的「國字注音生成器」；換成用名稱當編號
 const oldId=k=>{const m=/^k(\d+)$/.exec(k);if(!m)return k;const i=+m[1];if(i===6)return null;const x=T[i<6?i:i-1];return x?x.id:null};
