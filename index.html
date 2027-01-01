@@ -374,7 +374,8 @@ const T=[
  {n:'Netlify Drop',sub:'老師小工具',pl:'網站',own:0,d:'把 HTML 檔拖進去，就能產生網址。',url:'https://app.netlify.com/drop'},
  {n:'圖片文字編輯器 第 5 版',sub:'老師小工具',pl:'網站',own:0,by:'翟神',d:'編輯圖片上的文字。',url:'https://kevinchaiimagetoword-v5.netlify.app/'},
 
- {n:'乘法小島大對戰',sub:'數學',pl:'網站',own:1,g:['二'],v:'南一',u:'二上 第 7、9 單元',d:'九九乘法對戰遊戲：拔河、種果樹、傳炸彈。可以兩人同機或和電腦玩、辦班級淘汰賽，也可以用房號線上對戰、全班紅藍拔河。',url:'https://shusky1030.github.io/chengfa-island/arena/'}
+ {n:'乘法小島大對戰',sub:'數學',pl:'網站',own:1,g:['二'],v:'南一',u:'二上 第 7、9 單元',d:'九九乘法對戰遊戲：拔河、種果樹、傳炸彈。可以兩人同機或和電腦玩、辦班級淘汰賽，也可以用房號線上對戰、全班紅藍拔河。',url:'https://shusky1030.github.io/chengfa-island/arena/'},
+ {n:'塗鴉躲貓貓 3D',sub:'班級活動',pl:'網站',own:1,g:['一','二'],d:'把小人塗成背景的顏色躲起來，再由獵人去找。有教室、超市、公園等八個場景，可以一台平板輪流玩，也可以由老師開房間，讓學生掃 QR Code 一起玩。',url:'https://shusky1030.github.io/graffiti-hide-seek/'}
 ].map(x=>({id:'t:'+x.n,g:[],v:'',...x}));
 // 舊版用排列順序當編號（k0、k1…），第 6 個是已移除的「國字注音生成器」；換成用名稱當編號
 const oldId=k=>{const m=/^k(\d+)$/.exec(k);if(!m)return k;const i=+m[1];if(i===6)return null;const x=T[i<6?i:i-1];return x?x.id:null};
